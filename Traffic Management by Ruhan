@@ -1,0 +1,86 @@
+# Traffic Management System using OOP in Python
+
+class Vehicle:
+    def __init__(self, vehicle_no, vehicle_type):
+        self.vehicle_no = vehicle_no
+        self.vehicle_type = vehicle_type
+
+    def display_info(self):
+        print(f"Vehicle Number: {self.vehicle_no}")
+        print(f"Vehicle Type: {self.vehicle_type}")
+
+
+class TrafficSignal:
+    def __init__(self):
+        self.signal_color = "Red"
+
+    def change_signal(self, color):
+        self.signal_color = color
+        print(f"Signal changed to {self.signal_color}")
+
+    def show_signal(self):
+        print("Current Signal:", self.signal_color)
+
+
+class TrafficManagement:
+    def __init__(self):
+        self.vehicles = []
+        self.signal = TrafficSignal()
+
+    def add_vehicle(self, vehicle):
+        self.vehicles.append(vehicle)
+        print(f"{vehicle.vehicle_no} entered traffic.")
+
+    def show_vehicles(self):
+        if len(self.vehicles) == 0:
+            print("No vehicles in traffic.")
+        else:
+            print("\nVehicles in Traffic:")
+            for v in self.vehicles:
+                v.display_info()
+                print("----------------")
+
+    def control_traffic(self):
+        if self.signal.signal_color == "Red":
+            print("Vehicles Stop")
+        elif self.signal.signal_color == "Yellow":
+            print("Vehicles Ready")
+        elif self.signal.signal_color == "Green":
+            print("Vehicles Go")
+
+
+# Main Program
+tm = TrafficManagement()
+
+while True:
+    print("\n--- Traffic Management Menu ---")
+    print("1. Add Vehicle")
+    print("2. Show Vehicles")
+    print("3. Change Signal")
+    print("4. Control Traffic")
+    print("5. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == '1':
+        num = input("Enter Vehicle Number: ")
+        typ = input("Enter Vehicle Type (Car/Bus/Bike): ")
+        v = Vehicle(num, typ)
+        tm.add_vehicle(v)
+
+    elif choice == '2':
+        tm.show_vehicles()
+
+    elif choice == '3':
+        color = input("Enter Signal Color (Red/Yellow/Green): ")
+        tm.signal.change_signal(color)
+
+    elif choice == '4':
+        tm.control_traffic()
+
+    elif choice == '5':
+        print("Exiting Program...")
+        break
+
+    else:
+        print("Invalid Choice!")
